@@ -14,23 +14,9 @@ app.get("/", (req, res) => {
 
 });
 
-app.get("/home", (req, res) => {
+app.get("/profilePhoto", (req, res) => {
 
-    const filePath = path.join(rootDir, 'home.html');
-
-    res.sendFile(filePath);
-
-});
-
-app.get("/dashboard", (req, res) => {
-
-    res.sendFile(path.join(rootDir, 'dashboard.html'));
-
-});
-
-app.get("/login", (req, res) => {
-
-    res.sendFile(path.join(rootDir, 'login.html'));
+    res.sendFile(path.join(__dirname, 'images/profilePhoto.jpg'));
 
 });
 
