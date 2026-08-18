@@ -1,60 +1,52 @@
-# Landing Page - OIBSIP Web Development Internship
+# Oasis Infobyte Internship - Personal Portfolio (Web Development - L1)
 
-A responsive landing page developed as part of the **Oasis Infobyte Web Development Internship Program (OIBSIP)**.
+This repository contains my personal portfolio developed during my Web Development internship at **Oasis Infobyte (OIBSIP)**. The goal of this project is to showcase my skills, projects, and contact information in a clean, modern, and fully responsive landing page.
 
-The project was built according to the requirements of the Level 1 Landing Page task, with some additional implementations added to make the project easier to run and demonstrate.
+## 🚀 Technologies Used
 
-## Features
+* **Frontend:** HTML5, CSS3 (Modern Flexbox, Custom Variables, Mobile-First Design)
+* **Backend:** Node.js, Express.js
+* **Development Workflow:** AI-Assisted Engineering
 
-- Fixed/sticky navigation bar
-- Three main navigation links
-- Hero section with:
-  - Main heading
-  - Supporting content
-  - Call-to-action button
-- Features section
-- About section
-- Footer with social links
-- Simple page routing for:
-  - Home
-  - Dashboard
-  - Login
-- Responsive layout
-- Clean and structured UI
-- Node.js and Express server for serving the application
+## ⚙️ Features
 
-## Technologies
+* **Smooth Scroll Navigation:** Fluent transitions between sections for a better user experience.
+* **Consistent Branding:** A cohesive color palette and typography tailored for a professional Backend Developer profile.
+* **Fully Responsive Layout:** Optimized to look and function perfectly across all devices, from small smartphones to large desktop screens.
+* **Node.js/Express Backend:** Unlike basic landing pages running on static hosts, this project serves its routing, static styling, and local media assets dynamically through a secure Express architecture.
 
-- HTML5
-- CSS3
-- JavaScript
-- Node.js
-- Express.js
+## 🤖 AI-Assisted Development
 
-## Technical Decisions
+To achieve a production-grade project within the internship deadline, I adopted an **AI-driven development workflow**. Leveraging artificial intelligence allowed me to:
+* **Accelerate Debugging:** Quickly pinpointing architecture quirks like local path resolution mismatches (`__dirname` structural scopes vs relative routing paths).
+* **Refactor Clean Code:** Automating the heavy lifting of boilerplate responsive CSS rules and consistent color scheme configurations.
+* **Optimize Logistics:** Simulating terminal issues and instantly fixing environment states (`stty sane` configuration scenarios) without losing development traction.
 
-### Node.js and Express Server
+This collaborative approach dramatically reduced the time-to-delivery while ensuring code quality and best practices.
 
-Although the task focuses primarily on the frontend, I added a small **Node.js/Express server** to serve the application.
+## 📁 Project Structure
 
-The purpose was practical: instead of depending on external tools or extensions for serving static frontend files locally, the project can be started through its own server.
+```text
+OIBSIP-WebDev-L1-LandingPage/
+├── index.js          # Express server configuration and asset routing
+├── README.md         # Documentation
+├── images/
+│   └── profilePhoto.jpg  # Served profile avatar
+├── styles/
+│   └── index.css     # Responsive and customized UI styles
+└── views/
+    └── index.html    # Core semantic HTML layout
+```
 
-This also provides a simple foundation for extending the application with backend functionality in the future.
+## 🔗 Project Links & References
 
-### Client-Side Routing
+* **Featured Backend Projects:**
+  * [Login System With Laravel](https://github.com/PoxaNit/laravel-login-system)
+  * [JWT Authentication With Laravel](https://github.com/PoxaNit/Laravel-JWT-Authentication)
+* **Developer Profiles:**
+  * [GitHub Profile](https://github.com/PoxaNit)
+  * [LinkedIn Network](https://www.linkedin.com/in/julio-cesar-bezerra-da-costa-1a3975312)
 
-In addition to the landing page requirements, I implemented simple navigation between separate application pages:
+---
+Developed with 💻, ☕, and 🤖 by [Júlio César Bezerra da Costa](https://www.linkedin.com/in/julio-cesar-bezerra-da-costa-1a3975312).
 
-- Home
-- Dashboard
-- Login
-
-This was added to make the project behave more like a small web application rather than a single isolated static page.
-
-### Styling
-
-The visual design was developed with the task requirements as the main constraint.
-
-Since visual design is not my strongest area, I used AI assistance during the styling process to help create the CSS while keeping the implementation aligned with the required sections, layout and functionality.
-
-The final implementation and project structure were integrated and tested as part of the development process.
