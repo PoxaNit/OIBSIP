@@ -1,7 +1,7 @@
 <html>
     <head>
 
-	<title>Personal Portfolio For OIBSIP Internship</title>
+	<title>Temperature Converter For OIBSIP Internship</title>
 
 	<link rel="stylesheet" href="/styles/index.css">
 
@@ -9,86 +9,166 @@
 
     <body>
 
-	<section id="profile">
+	<p id="error"></p>
 
-	    <img src="/../profilePhoto" alt="Profile Photo">
+	<input type="number" id="value_input">
 
-	    <h1>Júlio César bezerra da costa</h1>
+	<select id="select">
+	    <option value="celcius" selected>Celcius</option>
+	    <option value="fahrenheit">Farhenheit</option>
+	    <option value="kelvin">Kelvin</option>
+	</select>
 
-	    <h2>Backend Developer</h2>
+	<table>
 
-	</section>
+	    <tr>
 
-	<section id="about_me">
+		<th id="th1">Fahrenheit</th>
 
-	    <h3>About Me</h3>
+		<th id="th2">Kelvin</th>
 
-	    <p>I am a passionate web developer who enjoy and care about creating scalable projects. I'm currently trying to get my first job in the area, so I'm doing this internship.</p>
+	    </tr>
 
-	</section>
+	    <tr>
 
-	<section id="skills">
+		<td id="td1"></td>
 
-	    <h3>My Skills</h3>
+		<td id="td2"></td>
 
-	    <ul>
+	    </tr>
 
-		<li>Backend Development</li>
+	</table>
 
-		<li>Frontend Development</li>
+	<script>
 
-		<li>Git</li>
 
-		<li>Linux</li>
+	    function validateInput (value, unit = "celcius") {
 
-		<li>Bash (Shell Script)</li>
+		switch (unit) {
 
-		<li>Databases</li>
+		    case "celcius":
 
-	    </ul>
+			if (value < -273.15) { error.innerText = "Error: lowest value possible: -273.15"; return false; } // error
+			break;
 
-	</section>
+		    case "fahrenheit":
 
-	<section id="projects">
+			if (value < -459.67) { error.innerText = "Error: lowest value possible: -459.67"; return false; } // error
+			break;
 
-	    <h3>Projects</h3>
+		    case "kelvin":
 
-	    <div>
+			if (value < 0) { error.innerText = "Error: lowest value possible: 0"; return false; } // error
+			break;
 
-		<h4>Login System With Laravel</h4>
+		}
 
-		<p>It's a project I made some time ago to sharpen my backend authentication skills. The server only let to pass the people who are authenticated.</p>
+		return true; // success
 
-		<a href="https://github.com/PoxaNit/laravel-login-system">See The Repository Here</a>
+	    }
 
-	    </div>
+	    function convert (value = 0, unit = "celcius") {
 
-	    <div>
+		error.innerText = "";
 
-		<h4>JWT Authentication With Laravel</h4>
+		value = parseFloat(value);
 
-		<p>It's a project I also made some time ago to sharpen my backend authentication skills and API protection. The server creates the token and give it to the client. Next time the server receives the token, it tests to see if it's its own token, and if yes, let the client to consume the API</p>
+		if (Number.isNaN(value) && value !== "") {
 
-		<a href="https://github.com/PoxaNit/Laravel-JWT-Authentication">See The Repository Here</a>
+		    error.innerText = "Invalid Input! It must be a number!";
 
-	    </div>
+		    return;
 
-	</section>
+		} 
 
-	<section id="contacts">
+		if (!validateInput(value, unit)) return;
 
-	    <h4>Name</h4>
-	    <p>Júlio César bezerra da costa</p>
+		let cs, fr, kv;
 
-	    <h4>Email</h4>
-	    <p>jc.5047792@gmail.com</p>
+		switch (unit) {
 
-	    <a href="https://www.linkedin.com/in/julio-cesar-bezerra-da-costa-1a3975312">My Linkedin</a>
+		    case "celcius":
+			fr = (value * 9/5) + 32;
+			kv = value + 273.15;
+
+			td1.innerText = fr + "";
+			td2.innerText = kv + "";
+
+			break;
+
+		    case "fahrenheit":
+			cs = (value - 32) * 5/9;
+			kv = ((value - 32) * 5/9) + 273.15;
+
+			td1.innerText = cs + "";
+			td2.innerText = kv + "";
+
+			break;
+
+		    case "kelvin":
+			cs = value - 273.15;
+			fr = ((value - 273.15) * 9/5) + 32;
+
+			td1.innerText = cs + "";
+			td2.innerText = fr + "";
+
+			break;
+
+
+		}
+
+	    }
+
+
+
+	    const error = document.getElementById("error");
+
+	    const value_input = document.getElementById("value_input");
+
+	    const select = document.getElementById("select");
+
+	    const th1 = document.getElementById("th1");
+
+	    const th2 = document.getElementById("th2");
+
+	    const td1 = document.getElementById("td1");
+
+	    const td2 = document.getElementById("td2");
+
 	    
-	    <a href="https://github.com/PoxaNit">My Github</a>
 
-	</section>
+	    select.onchange = function () {
 
+		switch (select.value) {
+
+		    case "celcius":
+			th1.innerText = "Fahrenheit";
+			th2.innerText = "Kelvin";
+			convert(value_input.value, "celcius");
+			value_input.oninput = e => convert(e.target.value, "celcius");
+			break;
+
+		    case "fahrenheit":
+			th1.innerText = "Celcius";
+			th2.innerText = "Kelvin";
+			convert(value_input.value, "fahrenheit");
+			value_input.oninput = e => convert(e.target.value, "fahrenheit");
+			break;
+
+		    case "kelvin":
+			th1.innerText = "Celcius";
+			th2.innerText = "Fahrenheit";
+			convert(value_input.value, "kelvin");
+			value_input.oninput = e => convert(e.target.value, "kelvin");
+			break;
+
+		}
+
+	    }
+
+	    value_input.oninput = e => convert(e.target.value, "celcius");
+
+	</script>
     </body>
 
 </html>

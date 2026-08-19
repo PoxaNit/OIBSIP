@@ -14,12 +14,6 @@ app.get("/", (req, res) => {
 
 });
 
-app.get("/profilePhoto", (req, res) => {
-
-    res.sendFile(path.join(__dirname, 'images/profilePhoto.jpg'));
-
-});
-
 app.get("/styles/index.css", (req, res) => {
 
     res.sendFile(path.join(__dirname, "styles", 'index.css'));
