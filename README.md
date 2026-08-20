@@ -1,45 +1,20 @@
-# Temperature Converter Website
+# Web Dev L2 Calculator
 
-A real-time, interactive temperature conversion web application developed for the **Oasis Infobyte (OIBSIP) Web Development Internship** (Level 1, Task 3). 
+A responsive, intermediate-level (Level 2) web calculator built using vanilla HTML, CSS, and JavaScript. This project focuses on DOM manipulation, clean layout architecture using CSS Grid, and dynamic state management for sequential math calculations.
 
-This project was built using modern web standards and optimized efficiently with the assistance of AI to ensure clean mathematical calculations, absolute zero constraint validations, and a sleek user interface layout.
+## 🚀 Features & Requirements Met
 
-## 🚀 Features
-
-*   **Real-time Conversion:** Converts values immediately as you type (`oninput` events) or change units—no conversion button required.
-*   **Dynamic Layout:** The column headers and output table rows adapt automatically to display the target units based on your current input selection.
-*   **Absolute Zero Validation:** Includes built-in threshold validation preventing inputs below the scientific limit of absolute zero for all three scales:
-    *   **Celsius:** Min `-273.15°C`
-    *   **Fahrenheit:** Min `-459.67°F`
-    *   **Kelvin:** Min `0K`
-*   **Modern CSS UI:** Built with an elegant dark mode theme featuring fluid flexbox centering, custom CSS variables, and modern transitions.
+- **Dual-Screen Display:** Shows both the current input/result and the history of the current operation sequence.
+- **Full Keypad:** Includes numbers (0-9), decimal point, basic operators (`+`, `-`, `x`, `/`), an equals button, and control keys.
+- **Operator Chaining:** Allows continuous sequential operations (e.g., typing `5 + 5 + 10 * 2` evaluates accurately as you type).
+- **Division by Zero Protection:** Displays a clean `Error` message instead of crashing or outputs like `Infinity`.
+- **Delete & Clear Controls:** Includes `C` to reset the entire application state and `DEL` to backspace the last digit entered.
+- **CSS Grid Layout:** Grid-based layout for perfectly aligned, responsive, and tactile buttons.
+- **Clean Architecture:** Strict decoupling of structure (HTML), styling (CSS), and logic (JS) using modern `addEventListener` syntax rather than inline scripts.
 
 ## 🛠️ Tech Stack
 
-*   **HTML5:** Semantic document structure using an interactive table block representation.
-*   **CSS3:** Flexbox layouts, conditional CSS pseudoclasses (`:not(:empty)`), custom properties, and dark mode palette.
-*   **JavaScript (ES6):** Dynamic mathematical conversions, conditional validations, and structural DOM manipulation.
-
-## 📂 Project Structure
-
-```bash
-├── views/
-│   └── index.html      # Project structure, template layout, and logical scripts
-└── styles/
-    └── index.css       # Layout styles, centering logic, and visual presentation
-```
-
-## 🧮 Mathematical Formulas Implemented
-
-The application automatically toggles calculations based on the source unit:
-
-*   **From Celsius:**
-    *   Fahrenheit: $F = (C \times \frac{9}{5}) + 32$
-    *   Kelvin: $K = C + 273.15$
-*   **From Fahrenheit:**
-    *   Celsius: $C = (F - 32) \times \frac{5}{9}$
-    *   Kelvin: $K = ((F - 32) \times \frac{5}{9}) + 273.15$
-*   **From Kelvin:**
-    *   Celsius: $C = K - 273.15$
-    *   Fahrenheit: $F = ((K - 273.15) \times \frac{9}{5}) + 32$
+- **HTML5:** Semantic structure and layout containers.
+- **CSS3:** Modern variables, Flexbox for centering, and CSS Grid for the button matrix.
+- **JavaScript (ES6):** State management, event handling, logic encapsulation, and precise float formatting (`toFixed`).
 

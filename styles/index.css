@@ -1,122 +1,104 @@
-:root {
-  --bg-app: #0f172a;
-  --bg-card: #1e293b;
-  --border: #334155;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --primary: #3b82f6;
-  --primary-focus: #60a5fa;
-  --error-bg: rgba(239, 68, 68, 0.15);
-  --error-text: #f87171;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-/* Força todo o body a virar uma coluna vertical centralizada */
 body {
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh;
-  background-color: var(--bg-app);
-  color: var(--text-main);
-  font-family: system-ui, -apple-system, sans-serif;
-  box-sizing: border-box;
-
-  display: flex !important;
-  flex-direction: column !important; /* Alinha em linha vertical */
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 16px !important; /* Espaçamento idêntico entre cada bloco */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f1f5f9;
 }
 
-/* Input de número */
-#value_input {
-  width: 100%;
-  max-width: 320px;
-  padding: 12px 16px;
-  font-size: 1rem;
-  background-color: var(--bg-card);
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  color: var(--text-main);
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color 0.2s;
+.calculator {
+    width: 340px;
+    background-color: #0f172a;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
 }
 
-#value_input:focus {
-  border-color: var(--primary-focus);
+.display {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #1e293b;
+    border-radius: 8px;
+    word-wrap: break-word;
+    word-break: break-all;
 }
 
-/* Menu de seleção (Select) */
-#select {
-  width: 100%;
-  max-width: 320px;
-  padding: 12px 16px;
-  font-size: 1rem;
-  background-color: var(--bg-card);
-  border: 2px solid var(--border);
-  border-radius: 8px;
-  color: var(--text-main);
-  outline: none;
-  cursor: pointer;
-  box-sizing: border-box;
+.previous-operand {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    min-height: 1.5rem;
 }
 
-/* Tabela de Resultados */
-table {
-  width: 100%;
-  max-width: 320px;
-  border-collapse: separate;
-  border-spacing: 0;
-  background-color: var(--bg-card);
-  border: 2px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  margin-top: 8px;
+.current-operand {
+    color: #ffffff;
+    font-size: 2.5rem;
+    font-weight: bold;
 }
 
-th, td {
-  padding: 14px;
-  text-align: center;
-  width: 50%;
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
 }
 
-th {
-  background-color: rgba(255, 255, 255, 0.03);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 2px solid var(--border);
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 18px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #334155;
+    color: #f8fafc;
+    transition: background-color 0.15s ease;
 }
 
-td {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-main);
+.btn:hover {
+    background-color: #475569;
 }
 
-/* Divisor vertical entre as duas colunas da tabela */
-th:first-child, td:first-child {
-  border-right: 2px solid var(--border);
+.btn.span-two {
+    grid-column: span 2;
 }
 
-/* Parágrafo de erro dinâmico */
-#error {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-align: center;
-  max-width: 320px;
-  border-radius: 8px;
-  color: var(--error-text);
+.btn.operator {
+    background-color: #f97316;
+    color: #ffffff;
 }
 
-/* Só adiciona o fundo vermelho se o JS injetar texto dentro do erro */
-#error:not(:empty) {
-  padding: 10px 16px;
-  background-color: var(--error-bg);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  margin-bottom: 4px;
+.btn.operator:hover {
+    background-color: #ea580c;
+}
+
+.btn.control {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.btn.control:hover {
+    background-color: #dc2626;
+}
+
+.btn.equals {
+    background-color: #10b981;
+    color: #ffffff;
+    grid-row: span 2;
+    height: 100%;
+}
+
+.btn.equals:hover {
+    background-color: #059669;
 }
 

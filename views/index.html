@@ -1,174 +1,180 @@
-<html>
-    <head>
-
-	<title>Temperature Converter For OIBSIP Internship</title>
-
-	<link rel="stylesheet" href="/styles/index.css">
-
-    </head>
-
-    <body>
-
-	<p id="error"></p>
-
-	<input type="number" id="value_input">
-
-	<select id="select">
-	    <option value="celcius" selected>Celcius</option>
-	    <option value="fahrenheit">Farhenheit</option>
-	    <option value="kelvin">Kelvin</option>
-	</select>
-
-	<table>
-
-	    <tr>
-
-		<th id="th1">Fahrenheit</th>
-
-		<th id="th2">Kelvin</th>
-
-	    </tr>
-
-	    <tr>
-
-		<td id="td1"></td>
-
-		<td id="td2"></td>
-
-	    </tr>
-
-	</table>
-
-	<script>
-
-
-	    function validateInput (value, unit = "celcius") {
-
-		switch (unit) {
-
-		    case "celcius":
-
-			if (value < -273.15) { error.innerText = "Error: lowest value possible: -273.15"; return false; } // error
-			break;
-
-		    case "fahrenheit":
-
-			if (value < -459.67) { error.innerText = "Error: lowest value possible: -459.67"; return false; } // error
-			break;
-
-		    case "kelvin":
-
-			if (value < 0) { error.innerText = "Error: lowest value possible: 0"; return false; } // error
-			break;
-
-		}
-
-		return true; // success
-
-	    }
-
-	    function convert (value = 0, unit = "celcius") {
-
-		error.innerText = "";
-
-		value = parseFloat(value);
-
-		if (Number.isNaN(value) && value !== "") {
-
-		    error.innerText = "Invalid Input! It must be a number!";
-
-		    return;
-
-		} 
-
-		if (!validateInput(value, unit)) return;
-
-		let cs, fr, kv;
-
-		switch (unit) {
-
-		    case "celcius":
-			fr = (value * 9/5) + 32;
-			kv = value + 273.15;
-
-			td1.innerText = fr + "";
-			td2.innerText = kv + "";
-
-			break;
-
-		    case "fahrenheit":
-			cs = (value - 32) * 5/9;
-			kv = ((value - 32) * 5/9) + 273.15;
-
-			td1.innerText = cs + "";
-			td2.innerText = kv + "";
-
-			break;
-
-		    case "kelvin":
-			cs = value - 273.15;
-			fr = ((value - 273.15) * 9/5) + 32;
-
-			td1.innerText = cs + "";
-			td2.innerText = fr + "";
-
-			break;
-
-
-		}
-
-	    }
-
-
-
-	    const error = document.getElementById("error");
-
-	    const value_input = document.getElementById("value_input");
-
-	    const select = document.getElementById("select");
-
-	    const th1 = document.getElementById("th1");
-
-	    const th2 = document.getElementById("th2");
-
-	    const td1 = document.getElementById("td1");
-
-	    const td2 = document.getElementById("td2");
-
-	    
-
-	    select.onchange = function () {
-
-		switch (select.value) {
-
-		    case "celcius":
-			th1.innerText = "Fahrenheit";
-			th2.innerText = "Kelvin";
-			convert(value_input.value, "celcius");
-			value_input.oninput = e => convert(e.target.value, "celcius");
-			break;
-
-		    case "fahrenheit":
-			th1.innerText = "Celcius";
-			th2.innerText = "Kelvin";
-			convert(value_input.value, "fahrenheit");
-			value_input.oninput = e => convert(e.target.value, "fahrenheit");
-			break;
-
-		    case "kelvin":
-			th1.innerText = "Celcius";
-			th2.innerText = "Fahrenheit";
-			convert(value_input.value, "kelvin");
-			value_input.oninput = e => convert(e.target.value, "kelvin");
-			break;
-
-		}
-
-	    }
-
-	    value_input.oninput = e => convert(e.target.value, "celcius");
-
-	</script>
-    </body>
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Dev L2 Calculator</title>
+    <link rel="stylesheet" href="/styles">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="previous-operand" id="previous-operand"></div>
+            <div class="current-operand" id="current-operand">0</div>
+        </div>
+        <div class="buttons-grid">
+            <button class="btn control" data-action="clear">C</button>
+            <button class="btn control" data-action="delete">DEL</button>
+            <button class="btn operator" data-operator="/">/</button>
+            <button class="btn operator" data-operator="*">x</button>
+            
+            <button class="btn number" data-value="7">7</button>
+            <button class="btn number" data-value="8">8</button>
+            <button class="btn number" data-value="9">9</button>
+            <button class="btn operator" data-operator="-">-</button>
+            
+            <button class="btn number" data-value="4">4</button>
+            <button class="btn number" data-value="5">5</button>
+            <button class="btn number" data-value="6">6</button>
+            <button class="btn operator" data-operator="+">+</button>
+            
+            <button class="btn number" data-value="1">1</button>
+            <button class="btn number" data-value="2">2</button>
+            <button class="btn number" data-value="3">3</button>
+            <button class="btn equals" data-action="calculate">=</button>
+            
+            <button class="btn number span-two" data-value="0">0</button>
+            <button class="btn number" data-value=".">.</button>
+        </div>
+    </div>
+    <script>
+let currentInput = '0';
+let previousInput = '';
+let activeOperator = null;
+let resetOnNextInput = false;
+
+const currentDisplay = document.getElementById('current-operand');
+const previousDisplay = document.getElementById('previous-operand');
+const buttons = document.querySelectorAll('.btn');
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        if (button.classList.contains('number')) {
+            handleNumber(button.dataset.value);
+        } else if (button.classList.contains('operator')) {
+            handleOperator(button.dataset.operator);
+        } else if (button.classList.contains('control')) {
+            handleControl(button.dataset.action);
+        } else if (button.classList.contains('equals')) {
+            handleCalculate();
+        }
+        updateDisplay();
+    });
+});
+
+function handleNumber(value) {
+    if (currentInput === 'Error') clearAll();
+    
+    if (resetOnNextInput) {
+        currentInput = '';
+        resetOnNextInput = false;
+    }
+
+    if (value === '.' && currentInput.includes('.')) return;
+    
+    if (currentInput === '0' && value !== '.') {
+        currentInput = value;
+    } else {
+        currentInput += value;
+    }
+}
+
+function handleOperator(operator) {
+    if (currentInput === 'Error') return;
+
+    if (activeOperator !== null && !resetOnNextInput) {
+        calculateSequence();
+    }
+
+    if (currentInput === 'Error') return;
+
+    activeOperator = operator;
+    previousInput = currentInput;
+    resetOnNextInput = true;
+}
+
+function calculateSequence() {
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+
+    if (isNaN(prev) || isNaN(current)) return;
+
+    let result = runMath(prev, current);
+    
+    if (result === 'Error') {
+        currentInput = 'Error';
+        previousInput = '';
+        activeOperator = null;
+    } else {
+        currentInput = String(parseFloat(result.toFixed(8)));
+        previousInput = currentInput;
+    }
+}
+
+function handleCalculate() {
+    if (activeOperator === null || currentInput === 'Error') return;
+
+    const prev = parseFloat(previousInput);
+    const current = parseFloat(currentInput);
+
+    if (isNaN(prev) || isNaN(current)) return;
+
+    let result = runMath(prev, current);
+    
+    if (result === 'Error') {
+        currentInput = 'Error';
+    } else {
+        currentInput = String(parseFloat(result.toFixed(8)));
+    }
+    
+    previousInput = '';
+    activeOperator = null;
+    resetOnNextInput = true;
+}
+
+function runMath(a, b) {
+    switch (activeOperator) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': 
+            if (b === 0) return 'Error';
+            return a / b;
+        default: return b;
+    }
+}
+
+function handleControl(action) {
+    if (action === 'clear') {
+        clearAll();
+    } else if (action === 'delete') {
+        if (currentInput === 'Error' || resetOnNextInput) return;
+        if (currentInput.length <= 1) {
+            currentInput = '0';
+        } else {
+            currentInput = currentInput.slice(0, -1);
+        }
+    }
+}
+
+function clearAll() {
+    currentInput = '0';
+    previousInput = '';
+    activeOperator = null;
+    resetOnNextInput = false;
+}
+
+function updateDisplay() {
+    currentDisplay.innerText = currentInput;
+    if (activeOperator !== null) {
+        let printOp = activeOperator === '*' ? 'x' : activeOperator;
+        previousDisplay.innerText = `${previousInput} ${printOp}`;
+    } else {
+        previousDisplay.innerText = '';
+    }
+}
+
+    </script>
+</body>
 </html>
+
