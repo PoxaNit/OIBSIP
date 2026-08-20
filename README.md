@@ -1,52 +1,45 @@
-# Oasis Infobyte Internship - Personal Portfolio (Web Development - L1)
+# Temperature Converter Website
 
-This repository contains my personal portfolio developed during my Web Development internship at **Oasis Infobyte (OIBSIP)**. The goal of this project is to showcase my skills, projects, and contact information in a clean, modern, and fully responsive landing page.
+A real-time, interactive temperature conversion web application developed for the **Oasis Infobyte (OIBSIP) Web Development Internship** (Level 1, Task 3). 
 
-## 🚀 Technologies Used
+This project was built using modern web standards and optimized efficiently with the assistance of AI to ensure clean mathematical calculations, absolute zero constraint validations, and a sleek user interface layout.
 
-* **Frontend:** HTML5, CSS3 (Modern Flexbox, Custom Variables, Mobile-First Design)
-* **Backend:** Node.js, Express.js
-* **Development Workflow:** AI-Assisted Engineering
+## 🚀 Features
 
-## ⚙️ Features
+*   **Real-time Conversion:** Converts values immediately as you type (`oninput` events) or change units—no conversion button required.
+*   **Dynamic Layout:** The column headers and output table rows adapt automatically to display the target units based on your current input selection.
+*   **Absolute Zero Validation:** Includes built-in threshold validation preventing inputs below the scientific limit of absolute zero for all three scales:
+    *   **Celsius:** Min `-273.15°C`
+    *   **Fahrenheit:** Min `-459.67°F`
+    *   **Kelvin:** Min `0K`
+*   **Modern CSS UI:** Built with an elegant dark mode theme featuring fluid flexbox centering, custom CSS variables, and modern transitions.
 
-* **Smooth Scroll Navigation:** Fluent transitions between sections for a better user experience.
-* **Consistent Branding:** A cohesive color palette and typography tailored for a professional Backend Developer profile.
-* **Fully Responsive Layout:** Optimized to look and function perfectly across all devices, from small smartphones to large desktop screens.
-* **Node.js/Express Backend:** Unlike basic landing pages running on static hosts, this project serves its routing, static styling, and local media assets dynamically through a secure Express architecture.
+## 🛠️ Tech Stack
 
-## 🤖 AI-Assisted Development
+*   **HTML5:** Semantic document structure using an interactive table block representation.
+*   **CSS3:** Flexbox layouts, conditional CSS pseudoclasses (`:not(:empty)`), custom properties, and dark mode palette.
+*   **JavaScript (ES6):** Dynamic mathematical conversions, conditional validations, and structural DOM manipulation.
 
-To achieve a production-grade project within the internship deadline, I adopted an **AI-driven development workflow**. Leveraging artificial intelligence allowed me to:
-* **Accelerate Debugging:** Quickly pinpointing architecture quirks like local path resolution mismatches (`__dirname` structural scopes vs relative routing paths).
-* **Refactor Clean Code:** Automating the heavy lifting of boilerplate responsive CSS rules and consistent color scheme configurations.
-* **Optimize Logistics:** Simulating terminal issues and instantly fixing environment states (`stty sane` configuration scenarios) without losing development traction.
+## 📂 Project Structure
 
-This collaborative approach dramatically reduced the time-to-delivery while ensuring code quality and best practices.
-
-## 📁 Project Structure
-
-```text
-OIBSIP-WebDev-L1-LandingPage/
-├── index.js          # Express server configuration and asset routing
-├── README.md         # Documentation
-├── images/
-│   └── profilePhoto.jpg  # Served profile avatar
-├── styles/
-│   └── index.css     # Responsive and customized UI styles
-└── views/
-    └── index.html    # Core semantic HTML layout
+```bash
+├── views/
+│   └── index.html      # Project structure, template layout, and logical scripts
+└── styles/
+    └── index.css       # Layout styles, centering logic, and visual presentation
 ```
 
-## 🔗 Project Links & References
+## 🧮 Mathematical Formulas Implemented
 
-* **Featured Backend Projects:**
-  * [Login System With Laravel](https://github.com/PoxaNit/laravel-login-system)
-  * [JWT Authentication With Laravel](https://github.com/PoxaNit/Laravel-JWT-Authentication)
-* **Developer Profiles:**
-  * [GitHub Profile](https://github.com/PoxaNit)
-  * [LinkedIn Network](https://www.linkedin.com/in/julio-cesar-bezerra-da-costa-1a3975312)
+The application automatically toggles calculations based on the source unit:
 
----
-Developed with 💻, ☕, and 🤖 by [Júlio César Bezerra da Costa](https://www.linkedin.com/in/julio-cesar-bezerra-da-costa-1a3975312).
+*   **From Celsius:**
+    *   Fahrenheit: $F = (C \times \frac{9}{5}) + 32$
+    *   Kelvin: $K = C + 273.15$
+*   **From Fahrenheit:**
+    *   Celsius: $C = (F - 32) \times \frac{5}{9}$
+    *   Kelvin: $K = ((F - 32) \times \frac{5}{9}) + 273.15$
+*   **From Kelvin:**
+    *   Celsius: $C = K - 273.15$
+    *   Fahrenheit: $F = ((K - 273.15) \times \frac{9}{5}) + 32$
 
