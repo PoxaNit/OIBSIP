@@ -1,20 +1,32 @@
-# Web Dev L2 Calculator
+# Tribute Page: Alan Turing 🚀
 
-A responsive, intermediate-level (Level 2) web calculator built using vanilla HTML, CSS, and JavaScript. This project focuses on DOM manipulation, clean layout architecture using CSS Grid, and dynamic state management for sequential math calculations.
+This is a responsive tribute page project dedicated to **Alan Turing**, widely considered the father of modern computer science and artificial intelligence. The project was developed as part of Level 2 web development practical requirements, focusing on structural semantics, contrasting typography, and responsive layouts.
 
-## 🚀 Features & Requirements Met
+## 🛠️ Technologies Used
 
-- **Dual-Screen Display:** Shows both the current input/result and the history of the current operation sequence.
-- **Full Keypad:** Includes numbers (0-9), decimal point, basic operators (`+`, `-`, `x`, `/`), an equals button, and control keys.
-- **Operator Chaining:** Allows continuous sequential operations (e.g., typing `5 + 5 + 10 * 2` evaluates accurately as you type).
-- **Division by Zero Protection:** Displays a clean `Error` message instead of crashing or outputs like `Infinity`.
-- **Delete & Clear Controls:** Includes `C` to reset the entire application state and `DEL` to backspace the last digit entered.
-- **CSS Grid Layout:** Grid-based layout for perfectly aligned, responsive, and tactile buttons.
-- **Clean Architecture:** Strict decoupling of structure (HTML), styling (CSS), and logic (JS) using modern `addEventListener` syntax rather than inline scripts.
+- **HTML5**: Semantic content structuring using elements like `<main>`, `<header>`, `<blockquote>`, and `<section>`.
+- **CSS3**: Modern styling incorporating CSS Grid for adaptive components and responsive properties.
 
-## 🛠️ Tech Stack
+## 📋 Requirements Fulfilled
 
-- **HTML5:** Semantic structure and layout containers.
-- **CSS3:** Modern variables, Flexbox for centering, and CSS Grid for the button matrix.
-- **JavaScript (ES6):** State management, event handling, logic encapsulation, and precise float formatting (`toFixed`).
+The project was built strictly adhering to the following technical specifications:
+- **Identification**: Subject's name and a one-line tagline prominently displayed at the top.
+- **Media**: A bare image element (`<img>`) fully configured and ready for responsive media.
+- **Biography**: A tribute section containing 4 paragraphs of original, detailed written content.
+- **Timeline**: A key achievements section structured through dynamically styled cards.
+- **Quote Block**: A notable quote styled distinctly with contrasting borders.
+- **Colors**: Exploration of at least two different background colors across sections to visually separate the layout (light vs. dark themes).
+- **Typography**: Explicit use of two distinct font styles (Serif fonts for headings/highlights and Sans-Serif fonts for highly readable body text).
+- **Responsiveness**: A fully fluid layout that adapts flawlessly to mobile screens using Media Queries and Grid auto-fit properties.
 
+---
+
+## 🤖 AI for Productivity
+
+This project was accelerated and refined with the assistance of Generative AI. Instead of replacing the learning process, AI was integrated as a co-pilot to optimize the development workflow in the following ways:
+
+1. **Original Content Generation**: AI was utilized to draft the four contextual paragraphs of the biography. This eliminated the need for generic filler text (*Lorem Ipsum*) or copying large encyclopedia blocks, ensuring engaging and grammatically precise text from the very first run.
+2. **Rapid Boilerplate Scaffolding**: The initial HTML skeleton and standard CSS reset rules were generated instantly. This allowed engineering efforts to focus directly on layout architecture, such as fine-tuning the card grid and styling components.
+3. **Semantic Coding Standards**: The tool helped quickly implement web standards, ensuring proper title hierarchies (`h1`, `h2`, `h3`) and cleaner code architecture.
+
+Leveraging AI reduced repetitive typing tasks, shifting the focus entirely to design concepts, layout organization, and code refinement.

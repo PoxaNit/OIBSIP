@@ -3,178 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Dev L2 Calculator</title>
+    <title>Tribute to Alan Turing</title>
     <link rel="stylesheet" href="/styles">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display">
-            <div class="previous-operand" id="previous-operand"></div>
-            <div class="current-operand" id="current-operand">0</div>
-        </div>
-        <div class="buttons-grid">
-            <button class="btn control" data-action="clear">C</button>
-            <button class="btn control" data-action="delete">DEL</button>
-            <button class="btn operator" data-operator="/">/</button>
-            <button class="btn operator" data-operator="*">x</button>
-            
-            <button class="btn number" data-value="7">7</button>
-            <button class="btn number" data-value="8">8</button>
-            <button class="btn number" data-value="9">9</button>
-            <button class="btn operator" data-operator="-">-</button>
-            
-            <button class="btn number" data-value="4">4</button>
-            <button class="btn number" data-value="5">5</button>
-            <button class="btn number" data-value="6">6</button>
-            <button class="btn operator" data-operator="+">+</button>
-            
-            <button class="btn number" data-value="1">1</button>
-            <button class="btn number" data-value="2">2</button>
-            <button class="btn number" data-value="3">3</button>
-            <button class="btn equals" data-action="calculate">=</button>
-            
-            <button class="btn number span-two" data-value="0">0</button>
-            <button class="btn number" data-value=".">.</button>
-        </div>
+
+    <!-- Header Section -->
+    <header class="hero-section">
+        <h1>Alan Turing</h1>
+        <p class="tagline">The pioneer of computer science and breaker of wartime ciphers.</p>
+    </header>
+
+    <!-- Image Section (Left bare for you to configure) -->
+    <div class="image-container">
+        <img src="/alanPortrait" alt="Alan Turing portrait" id="tribute-image">
     </div>
-    <script>
-let currentInput = '0';
-let previousInput = '';
-let activeOperator = null;
-let resetOnNextInput = false;
 
-const currentDisplay = document.getElementById('current-operand');
-const previousDisplay = document.getElementById('previous-operand');
-const buttons = document.querySelectorAll('.btn');
+    <!-- Biography Section (4 original content paragraphs) -->
+    <section class="bio-section">
+        <h2>The Life of a Visionary</h2>
+        <p>Alan Mathison Turing was an English mathematician, computer scientist, logician, cryptanalyst, philosopher, and theoretical biologist. From an early age, he demonstrated an extraordinary affinity for mathematics and science, challenging conventional thinking at every institution he attended. His brilliant mind laid the foundational framework for modern computational systems well before the physical technology existed to build them.</p>
+        
+        <p>During the darkest hours of World War II, Turing applied his mathematical genius to cryptanalysis at Bletchley Park. He spearheaded the design of the "Bombe," an electromechanical machine constructed to break the German Enigma code. This critical breakthrough allowed Allied command to intercept vital communications, saving millions of lives and significantly shortening the duration of the global conflict.</p>
+        
+        <p>Beyond his wartime contributions, Turing's academic work redefined human interactions with technology. In 1950, he turned his focus to the concept of machine intelligence, proposing a standard criterion for evaluating artificial thought. This Jogo da Imitação, later formalized as the Turing Test, remains a cornerstone discussion in the ethics, philosophy, and engineering of artificial intelligence today.</p>
+        
+        <p>Despite his unparalleled service to humanity, Turing faced tragic persecution due to his identity, ending a brilliant career far too soon. Decades later, history has rightly recognized his monumental contributions, cementing his position as one of the most transformative thinkers of the modern era. Today, the world celebrates his legacy as the grandfather of modern computing.</p>
+    </section>
 
-buttons.forEach(button => {
-    button.addEventListener('click', () => {
-        if (button.classList.contains('number')) {
-            handleNumber(button.dataset.value);
-        } else if (button.classList.contains('operator')) {
-            handleOperator(button.dataset.operator);
-        } else if (button.classList.contains('control')) {
-            handleControl(button.dataset.action);
-        } else if (button.classList.contains('equals')) {
-            handleCalculate();
-        }
-        updateDisplay();
-    });
-});
+    <!-- Quote Block Section -->
+    <blockquote class="quote-block">
+        <p>"Sometimes it is the people no one can imagine anything of who do the things no one can imagine."</p>
+        <cite>— Alan Turing</cite>
+    </blockquote>
 
-function handleNumber(value) {
-    if (currentInput === 'Error') clearAll();
-    
-    if (resetOnNextInput) {
-        currentInput = '';
-        resetOnNextInput = false;
-    }
+    <!-- Key Achievements Section (Styled Cards) -->
+    <section class="achievements-section">
+        <h2>Key Historical Milestones</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>1936</h3>
+                <p>Published the Universal Turing Machine concept, forming the mathematical blueprint for electronic computers.</p>
+            </div>
+            <div class="card">
+                <h3>1940</h3>
+                <p>Successfully broke the Enigma naval ciphers at Bletchley Park using the legendary Bombe machine.</p>
+            </div>
+            <div class="card">
+                <h3>1945</h3>
+                <p>Designed the Automatic Computing Engine (ACE), one of the earliest designs for a stored-program computer.</p>
+            </div>
+            <div class="card">
+                <h3>1950</h3>
+                <p>Introduced the foundational Turing Test to explore the potential consciousness of machine algorithms.</p>
+            </div>
+        </div>
+    </section>
 
-    if (value === '.' && currentInput.includes('.')) return;
-    
-    if (currentInput === '0' && value !== '.') {
-        currentInput = value;
-    } else {
-        currentInput += value;
-    }
-}
-
-function handleOperator(operator) {
-    if (currentInput === 'Error') return;
-
-    if (activeOperator !== null && !resetOnNextInput) {
-        calculateSequence();
-    }
-
-    if (currentInput === 'Error') return;
-
-    activeOperator = operator;
-    previousInput = currentInput;
-    resetOnNextInput = true;
-}
-
-function calculateSequence() {
-    const prev = parseFloat(previousInput);
-    const current = parseFloat(currentInput);
-
-    if (isNaN(prev) || isNaN(current)) return;
-
-    let result = runMath(prev, current);
-    
-    if (result === 'Error') {
-        currentInput = 'Error';
-        previousInput = '';
-        activeOperator = null;
-    } else {
-        currentInput = String(parseFloat(result.toFixed(8)));
-        previousInput = currentInput;
-    }
-}
-
-function handleCalculate() {
-    if (activeOperator === null || currentInput === 'Error') return;
-
-    const prev = parseFloat(previousInput);
-    const current = parseFloat(currentInput);
-
-    if (isNaN(prev) || isNaN(current)) return;
-
-    let result = runMath(prev, current);
-    
-    if (result === 'Error') {
-        currentInput = 'Error';
-    } else {
-        currentInput = String(parseFloat(result.toFixed(8)));
-    }
-    
-    previousInput = '';
-    activeOperator = null;
-    resetOnNextInput = true;
-}
-
-function runMath(a, b) {
-    switch (activeOperator) {
-        case '+': return a + b;
-        case '-': return a - b;
-        case '*': return a * b;
-        case '/': 
-            if (b === 0) return 'Error';
-            return a / b;
-        default: return b;
-    }
-}
-
-function handleControl(action) {
-    if (action === 'clear') {
-        clearAll();
-    } else if (action === 'delete') {
-        if (currentInput === 'Error' || resetOnNextInput) return;
-        if (currentInput.length <= 1) {
-            currentInput = '0';
-        } else {
-            currentInput = currentInput.slice(0, -1);
-        }
-    }
-}
-
-function clearAll() {
-    currentInput = '0';
-    previousInput = '';
-    activeOperator = null;
-    resetOnNextInput = false;
-}
-
-function updateDisplay() {
-    currentDisplay.innerText = currentInput;
-    if (activeOperator !== null) {
-        let printOp = activeOperator === '*' ? 'x' : activeOperator;
-        previousDisplay.innerText = `${previousInput} ${printOp}`;
-    } else {
-        previousDisplay.innerText = '';
-    }
-}
-
-    </script>
 </body>
 </html>
 

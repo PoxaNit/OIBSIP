@@ -14,6 +14,12 @@ app.get("/", (req, res) => {
 
 });
 
+app.get("/alanPortrait", (req, res) => {
+
+    res.sendFile(path.join(__dirname, 'images', 'AlanPortrait.jpg'));
+
+});
+
 app.get("/styles", (req, res) => {
 
     res.sendFile(path.join(__dirname, "styles", 'index.css'));
