@@ -1,32 +1,31 @@
-# Tribute Page: Alan Turing 🚀
+# Task Manager (To-Do Web App)
 
-This is a responsive tribute page project dedicated to **Alan Turing**, widely considered the father of modern computer science and artificial intelligence. The project was developed as part of Level 2 web development practical requirements, focusing on structural semantics, contrasting typography, and responsive layouts.
+An interactive daily task management web application built purely with native web technologies. The project allows users to create, edit, toggle completion status, and permanently delete tasks, organizing them dynamically into separate active and completed lists.
 
-## 🛠️ Technologies Used
+## 🚀 Tech Stack
 
-- **HTML5**: Semantic content structuring using elements like `<main>`, `<header>`, `<blockquote>`, and `<section>`.
-- **CSS3**: Modern styling incorporating CSS Grid for adaptive components and responsive properties.
+*   **HTML5:** Semantic structuring of the core application layout and input forms.
+*   **CSS3:** Modern, clean, and responsive design utilizing Flexbox layout without external UI frameworks.
+*   **JavaScript (Vanilla):** State-driven UI logic, dynamic DOM manipulation, and data persistence via browser APIs.
 
-## 📋 Requirements Fulfilled
+## ✨ Implemented Features
 
-The project was built strictly adhering to the following technical specifications:
-- **Identification**: Subject's name and a one-line tagline prominently displayed at the top.
-- **Media**: A bare image element (`<img>`) fully configured and ready for responsive media.
-- **Biography**: A tribute section containing 4 paragraphs of original, detailed written content.
-- **Timeline**: A key achievements section structured through dynamically styled cards.
-- **Quote Block**: A notable quote styled distinctly with contrasting borders.
-- **Colors**: Exploration of at least two different background colors across sections to visually separate the layout (light vs. dark themes).
-- **Typography**: Explicit use of two distinct font styles (Serif fonts for headings/highlights and Sans-Serif fonts for highly readable body text).
-- **Responsiveness**: A fully fluid layout that adapts flawlessly to mobile screens using Media Queries and Grid auto-fit properties.
+The project fully satisfies all core requirements and bonus objectives:
 
----
+- [x] **Data Input:** Text field with built-in validation and an "Add Task" button.
+- [x] **Immediate Reactivity:** Newly added tasks appear instantly inside the Pending Tasks list.
+- [x] **Completion Toggle:** Checkboxes that seamlessly transfer tasks between "Pending" and "Completed" lists.
+- [x] **Inline Editing:** An "Edit" button that replaces static text with an input field (saves automatically on `Enter` or `blur`; cancels on `Esc`).
+- [x] **Permanent Deletion:** Immediate removal of tasks from either list.
+- [x] **Dynamic Counters:** Active badges tracking numbers of items (e.g., "X pending" and "Y completed").
+- [x] **Empty State Messaging (Bonus):** Tailored friendly placeholders displayed conditionally when a specific list contains zero tasks.
+- [x] **Timestamps (Bonus):** Informative metadata displaying the exact date/time when a task was originally created and when it was completed.
+- [x] **Local Persistence (Bonus):** Native `localStorage` integration to prevent data loss across page refreshes or browser restarts.
 
-## 🤖 AI for Productivity
+## 🛠️ Architectural Insights (JavaScript)
 
-This project was accelerated and refined with the assistance of Generative AI. Instead of replacing the learning process, AI was integrated as a co-pilot to optimize the development workflow in the following ways:
+The application architectural flow is modeled around the concept of a **Single Source of Truth**:
+*   A single global array called `tasks` maintains the absolute current state of all to-dos.
+*   Any user interactions (adding, toggling, editing, or deleting) change this array first and subsequently invoke a central `saveAndRender()` function.
+*   The `render()` function completely clears out old DOM tree nodes and builds fresh presentation lists based on the newly updated data array. This design prevents UI sync bugs and ensures data integrity.
 
-1. **Original Content Generation**: AI was utilized to draft the four contextual paragraphs of the biography. This eliminated the need for generic filler text (*Lorem Ipsum*) or copying large encyclopedia blocks, ensuring engaging and grammatically precise text from the very first run.
-2. **Rapid Boilerplate Scaffolding**: The initial HTML skeleton and standard CSS reset rules were generated instantly. This allowed engineering efforts to focus directly on layout architecture, such as fine-tuning the card grid and styling components.
-3. **Semantic Coding Standards**: The tool helped quickly implement web standards, ensuring proper title hierarchies (`h1`, `h2`, `h3`) and cleaner code architecture.
-
-Leveraging AI reduced repetitive typing tasks, shifting the focus entirely to design concepts, layout organization, and code refinement.

@@ -3,62 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tribute to Alan Turing</title>
     <link rel="stylesheet" href="/styles">
+    <title>Task Manager</title>
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header class="hero-section">
-        <h1>Alan Turing</h1>
-        <p class="tagline">The pioneer of computer science and breaker of wartime ciphers.</p>
-    </header>
+    <div class="container">
+        <header>
+            <h1>Task Manager</h1>
+            <p>Organize your daily routine seamlessly.</p>
+        </header>
 
-    <!-- Image Section (Left bare for you to configure) -->
-    <div class="image-container">
-        <img src="/alanPortrait" alt="Alan Turing portrait" id="tribute-image">
+        <!-- Input Form -->
+        <form id="todoForm" class="todo-form">
+            <input type="text" id="taskInput" placeholder="What needs to be done?" required autocomplete="off">
+            <button type="submit">Add Task</button>
+        </form>
+
+        <!-- Pending Tasks Section -->
+        <section>
+            <div class="section-header">
+                <h2>Pending Tasks</h2>
+                <span id="pendingCounter" class="counter pending-counter">0 pending</span>
+            </div>
+            <div id="pendingEmpty" class="empty-state">🎉 All caught up! Time to relax or create a new task.</div>
+            <ul id="pendingList" class="task-list"></ul>
+        </section>
+
+        <!-- Completed Tasks Section -->
+        <section>
+            <div class="section-header">
+                <h2>Completed Tasks</h2>
+                <span id="completedCounter" class="counter completed-counter">0 completed</span>
+            </div>
+            <div id="completedEmpty" class="empty-state">No completed tasks yet. Finish something to check it off!</div>
+            <ul id="completedList" class="task-list completed-list"></ul>
+        </section>
     </div>
 
-    <!-- Biography Section (4 original content paragraphs) -->
-    <section class="bio-section">
-        <h2>The Life of a Visionary</h2>
-        <p>Alan Mathison Turing was an English mathematician, computer scientist, logician, cryptanalyst, philosopher, and theoretical biologist. From an early age, he demonstrated an extraordinary affinity for mathematics and science, challenging conventional thinking at every institution he attended. His brilliant mind laid the foundational framework for modern computational systems well before the physical technology existed to build them.</p>
-        
-        <p>During the darkest hours of World War II, Turing applied his mathematical genius to cryptanalysis at Bletchley Park. He spearheaded the design of the "Bombe," an electromechanical machine constructed to break the German Enigma code. This critical breakthrough allowed Allied command to intercept vital communications, saving millions of lives and significantly shortening the duration of the global conflict.</p>
-        
-        <p>Beyond his wartime contributions, Turing's academic work redefined human interactions with technology. In 1950, he turned his focus to the concept of machine intelligence, proposing a standard criterion for evaluating artificial thought. This Jogo da Imitação, later formalized as the Turing Test, remains a cornerstone discussion in the ethics, philosophy, and engineering of artificial intelligence today.</p>
-        
-        <p>Despite his unparalleled service to humanity, Turing faced tragic persecution due to his identity, ending a brilliant career far too soon. Decades later, history has rightly recognized his monumental contributions, cementing his position as one of the most transformative thinkers of the modern era. Today, the world celebrates his legacy as the grandfather of modern computing.</p>
-    </section>
+<script>
+    // Global array that acts as the single source of truth. Loads from localStorage if available.
+    let tasks = JSON.parse(localStorage.getItem('vanilla_todo_tasks')) || [];
 
-    <!-- Quote Block Section -->
-    <blockquote class="quote-block">
-        <p>"Sometimes it is the people no one can imagine anything of who do the things no one can imagine."</p>
-        <cite>— Alan Turing</cite>
-    </blockquote>
+    // DOM Element References
+    const todoForm = document.getElementById('todoForm');
+    const taskInput = document.getElementById('taskInput');
+    const pendingList = document.getElementById('pendingList');
+    const completedList = document.getElementById('completedList');
+    const pendingCounter = document.getElementById('pendingCounter');
+    const completedCounter = document.getElementById('completedCounter');
+    const pendingEmpty = document.getElementById('pendingEmpty');
+    const completedEmpty = document.getElementById('completedEmpty');
 
-    <!-- Key Achievements Section (Styled Cards) -->
-    <section class="achievements-section">
-        <h2>Key Historical Milestones</h2>
-        <div class="card-grid">
-            <div class="card">
-                <h3>1936</h3>
-                <p>Published the Universal Turing Machine concept, forming the mathematical blueprint for electronic computers.</p>
-            </div>
-            <div class="card">
-                <h3>1940</h3>
-                <p>Successfully broke the Enigma naval ciphers at Bletchley Park using the legendary Bombe machine.</p>
-            </div>
-            <div class="card">
-                <h3>1945</h3>
-                <p>Designed the Automatic Computing Engine (ACE), one of the earliest designs for a stored-program computer.</p>
-            </div>
-            <div class="card">
-                <h3>1950</h3>
-                <p>Introduced the foundational Turing Test to explore the potential consciousness of machine algorithms.</p>
-            </div>
-        </div>
-    </section>
+    // Utility function to generate a cleanly formatted English timestamp
+    function getFormattedTimestamp() {
+        const now = new Date();
+        return now.toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        });
+    }
+
+    // Persists the current state to localStorage and redraws the UI
+    function saveAndRender() {
+        localStorage.setItem('vanilla_todo_tasks', JSON.stringify(tasks));
+        render();
+    }
+
+    // Core function responsible for rendering the lists based on the data array
+    function render() {
+        // Clear out old elements before rebuilding the list tree
+        pendingList.innerHTML = '';
+        completedList.innerHTML = '';
+
+        let pendingCount = 0;
+        let completedCount = 0;
+
+        // Loop through all items and build HTML nodes conditionally
+        tasks.forEach(task => {
+            const li = document.createElement('li');
+            li.className = 'task-item';
+
+            if (!task.completed) {
+                pendingCount++;
+                
+                // HTML layout template for active/pending tasks
+                li.innerHTML = `
+                    <div class="task-content">
+                        <input type="checkbox" onclick="toggleTask(${task.id})">
+                        <div class="task-details">
+                            <span class="task-text" id="text-${task.id}">${task.text}</span>
+                            <div class="task-timestamps">
+                                <span>Created: ${task.createdAt}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-action btn-edit" onclick="enableEdit(${task.id})">Edit</button>
+                        <button class="btn-action btn-delete" onclick="deleteTask(${task.id})">Delete</button>
+                    </div>
+                `;
+                pendingList.appendChild(li);
+            } else {
+                completedCount++;
+
+                // HTML layout template for finished tasks
+                li.innerHTML = `
+                    <div class="task-content">
+                        <input type="checkbox" checked onclick="toggleTask(${task.id})">
+                        <div class="task-details">
+                            <span class="task-text">${task.text}</span>
+                            <div class="task-timestamps">
+                                <span>Created: ${task.createdAt}</span>
+                                <span class="completed-time">Completed: ${task.completedAt}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-actions">
+                        <button class="btn-action btn-delete" onclick="deleteTask(${task.id})">Delete</button>
+                    </div>
+                `;
+                completedList.appendChild(li);
+            }
+        });
+
+        // Update real-time textual counter badges
+        pendingCounter.textContent = `${pendingCount} pending`;
+        completedCounter.textContent = `${completedCount} completed`;
+
+        // Manage visibility thresholds for empty state placeholders
+        pendingEmpty.style.display = pendingCount === 0 ? 'block' : 'none';
+        completedEmpty.style.display = completedCount === 0 ? 'block' : 'none';
+    }
+
+    // ACTION: Add new item to the tracking array
+    todoForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Stop standard form reload sequence
+        const text = taskInput.value.trim();
+        if (!text) return;
+
+        tasks.push({
+            id: Date.now(), // Generate a unique identifier integer using milliseconds
+            text: text,
+            completed: false,
+            createdAt: getFormattedTimestamp(),
+            completedAt: null
+        });
+
+        taskInput.value = ''; // Clean form fields
+        saveAndRender();
+    });
+
+    // ACTION: Toggle completion node states (Pending <-> Completed)
+    function toggleTask(id) {
+        tasks = tasks.map(task => {
+            if (task.id === id) {
+                const completed = !task.completed;
+                return {
+                    ...task,
+                    completed: completed,
+                    completedAt: completed ? getFormattedTimestamp() : null
+                };
+            }
+            return task;
+        });
+        saveAndRender();
+    }
+
+    // ACTION: Permanently wipe an entry out of memory array
+    function deleteTask(id) {
+        tasks = tasks.filter(task => task.id !== id);
+        saveAndRender();
+    }
+
+    // ACTION: Replace basic string nodes with active inline inputs for editing
+    function enableEdit(id) {
+        const taskTextElement = document.getElementById(`text-${id}`);
+        const currentText = taskTextElement.textContent;
+
+        // Build temporary text element replacements
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'edit-input';
+        input.value = currentText;
+        
+        taskTextElement.replaceWith(input);
+        input.focus();
+
+        // Standard save execution block
+        function save() {
+            const newText = input.value.trim();
+            if (newText) {
+                tasks = tasks.map(task => task.id === id ? { ...task, text: newText } : task);
+                saveAndRender();
+            } else {
+                deleteTask(id); // If user completely blanks out text field, perform a delete action
+            }
+        }
+
+        // Setup input interaction keyboard listeners
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') save();
+            if (e.key === 'Escape') render(); // Wipe inputs and restore standard layouts without changing data state
+        });
+
+        // Trigger safe auto-saves if clicking away from active configurations
+        input.addEventListener('blur', save);
+    }
+
+    // Initial sequence execution to parse local memory instances on startup
+    render();
+</script>
 
 </body>
 </html>
